@@ -114,7 +114,7 @@ export const VALIDATION_LIMITS = {
 } as const;
 
 export const BOOTSTRAP_ADMIN_EMAIL = 'aftab.azam22@gmail.com';
-export const CONNECTLY_LOGO_SRC = '/assets/aistudio/file_0000000087d08211b2859ae61654616d_8440768a.png';
+export const CONNECTLY_LOGO_SRC = './assets/aistudio/file_0000000087d08211b2859ae61654616d_8440768a.png';
 
 export type ProfileFieldVisibility = 'public' | 'followers' | 'only_me';
 export type ProfileAccentPreset = 'sky' | 'indigo' | 'emerald' | 'rose' | 'amber' | 'slate';

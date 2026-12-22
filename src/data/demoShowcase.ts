@@ -41,19 +41,19 @@ function demoFutureTs(hoursFromNow: number): Timestamp {
   return Timestamp.fromMillis(Date.now() + hoursFromNow * 60 * 60 * 1000);
 }
 
-// Local generated assets copied to dist/ by vite.config.ts
-const AVATAR_RAFI = '/src/assets/images/demo_avatar_rafi_1797920363957.jpg';
-const AVATAR_NADIA = '/src/assets/images/demo_avatar_nadia_1797920364264.jpg';
-const AVATAR_FARHANA = '/src/assets/images/demo_avatar_tariq_1797920364300.jpg';
+// Local generated assets copied to dist/ by vite.config.ts (relative paths work on GitHub Pages)
+const AVATAR_RAFI = './src/assets/images/demo_avatar_rafi_1797920363957.jpg';
+const AVATAR_NADIA = './src/assets/images/demo_avatar_nadia_1797920364264.jpg';
+const AVATAR_FARHANA = './src/assets/images/demo_avatar_tariq_1797920364300.jpg';
 
-const IMG_SYLHET = '/src/assets/images/demo_post_sylhet_1797920364272.jpg';
-const IMG_CODING = '/src/assets/images/demo_post_coding_1797920364760.jpg';
-const IMG_COOKING = '/src/assets/images/demo_post_cooking_1797920365255.jpg';
+const IMG_SYLHET = './src/assets/images/demo_post_sylhet_1797920364272.jpg';
+const IMG_CODING = './src/assets/images/demo_post_coding_1797920364760.jpg';
+const IMG_COOKING = './src/assets/images/demo_post_cooking_1797920365255.jpg';
 
-// Public, family-friendly sample MP4 streams used solely for Showtime Demo Reels preview
-const VIDEO_NATURE = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4';
-const VIDEO_TRAVEL = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4';
-const VIDEO_CAMPFIRE = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+// Local, family-friendly H.264/AAC demo videos served from /public/assets/demo/
+const VIDEO_SYLHET = './assets/demo/demo_reel_sylhet.mp4';
+const VIDEO_CODING = './assets/demo/demo_reel_coding.mp4';
+const VIDEO_COOKING = './assets/demo/demo_video_cooking.mp4';
 
 export const DEMO_POST_POSTERS: Record<string, string> = {
   demo_post_reel_sylhet: IMG_SYLHET,
@@ -225,18 +225,18 @@ export const DEMO_POSTS: PostItem[] = [
     authorUsername: 'nadia_travels_demo',
     authorPhotoURL: AVATAR_NADIA,
     content: 'Short scenic escape reel for the morning! Tap Sound to play with audio. #nature #travel #demo #sylhet',
-    mediaUrls: [VIDEO_NATURE],
+    mediaUrls: [VIDEO_SYLHET],
     mediaTypes: ['video'],
     mediaMeta: [
       {
-        url: VIDEO_NATURE,
+        url: VIDEO_SYLHET,
         storagePath: '',
         mediaType: 'video',
         contentType: 'video/mp4',
-        altText: 'Scenic nature travel demo reel',
-        caption: 'Morning Escape · Demo Reel',
-        sizeBytes: 0,
-        durationSeconds: 15,
+        altText: 'Scenic morning sunrise over Sylhet tea gardens demo reel',
+        caption: 'Morning Escape · Sylhet Tea Gardens',
+        sizeBytes: 564224,
+        durationSeconds: 8,
       },
     ],
     hashtags: ['nature', 'travel', 'demo', 'sylhet'],
@@ -298,19 +298,19 @@ export const DEMO_POSTS: PostItem[] = [
     authorName: 'Rafi Ahmed',
     authorUsername: 'rafi_codes_demo',
     authorPhotoURL: AVATAR_RAFI,
-    content: 'Weekend road-trip inspiration reel — taking a break from screens helps creativity reset. What are you building this week? #weekend #creative #reels #demo',
-    mediaUrls: [VIDEO_TRAVEL],
+    content: 'Evening coding workspace showcase reel — warm desk light, green plant, mechanical keyboard, and calm focus sound. What are you building this week? #coding #workspace #reels #demo',
+    mediaUrls: [VIDEO_CODING],
     mediaTypes: ['video'],
     mediaMeta: [
       {
-        url: VIDEO_TRAVEL,
+        url: VIDEO_CODING,
         storagePath: '',
         mediaType: 'video',
         contentType: 'video/mp4',
-        altText: 'Weekend scenic drive demo reel',
-        caption: 'Weekend Reset · Demo Reel',
-        sizeBytes: 0,
-        durationSeconds: 15,
+        altText: 'Cozy modern programmer desk setup demo reel',
+        caption: 'Evening Coding Focus · Demo Reel',
+        sizeBytes: 343040,
+        durationSeconds: 8,
       },
     ],
     hashtags: ['weekend', 'creative', 'reels', 'demo'],
@@ -442,19 +442,19 @@ export const DEMO_POSTS: PostItem[] = [
     authorName: 'Farhana Rahman',
     authorUsername: 'farhana_kitchen_demo',
     authorPhotoURL: AVATAR_FARHANA,
-    content: 'Cozy evening video post — nothing beats warm light and good company after a busy week! #cozy #evening #video #demo',
-    mediaUrls: [VIDEO_CAMPFIRE],
+    content: 'Cozy kitchen video post — homemade biryani, fresh mint, and hot masala chai ready for family time! #cooking #biryani #video #demo',
+    mediaUrls: [VIDEO_COOKING],
     mediaTypes: ['video'],
     mediaMeta: [
       {
-        url: VIDEO_CAMPFIRE,
+        url: VIDEO_COOKING,
         storagePath: '',
         mediaType: 'video',
         contentType: 'video/mp4',
-        altText: 'Cozy warm glow demo video post',
-        caption: 'Evening Mood · Demo Video',
-        sizeBytes: 0,
-        durationSeconds: 15,
+        altText: 'Homemade biryani and masala chai demo video post',
+        caption: 'Homemade Biryani & Chai · Demo Video',
+        sizeBytes: 506880,
+        durationSeconds: 8,
       },
     ],
     hashtags: ['cozy', 'evening', 'video', 'demo'],

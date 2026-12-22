@@ -61,6 +61,15 @@ export const ReelVideoPlayer: React.FC<ReelVideoPlayerProps> = ({
   const [duration, setDuration] = useState(0);
   const [hasInteracted, setHasInteracted] = useState(false);
 
+  // Reset playback state when source changes
+  useEffect(() => {
+    setErrorText(null);
+    setCanPlay(false);
+    setAutoplayBlocked(false);
+    setProgress(0);
+    setDuration(0);
+  }, [src]);
+
   // Sync muted & volume reliably onto the real DOM element
   useEffect(() => {
     const el = videoRef.current;
@@ -196,14 +205,6 @@ export const ReelVideoPlayer: React.FC<ReelVideoPlayerProps> = ({
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const inferredMime =
-    contentType ||
-    (src.toLowerCase().includes('.webm')
-      ? 'video/webm'
-      : src.toLowerCase().includes('.mov')
-      ? 'video/quicktime'
-      : '');
-
   return (
     <div
       className={`relative w-full bg-black overflow-hidden select-none ${
@@ -212,6 +213,7 @@ export const ReelVideoPlayer: React.FC<ReelVideoPlayerProps> = ({
     >
       <video
         ref={videoRef}
+        src={src}
         poster={poster || undefined}
         playsInline
         loop
@@ -259,8 +261,6 @@ export const ReelVideoPlayer: React.FC<ReelVideoPlayerProps> = ({
         }}
         className={`w-full h-full object-contain cursor-pointer ${compact ? 'max-h-[480px]' : ''}`}
       >
-        {inferredMime ? <source src={src} type={inferredMime} /> : null}
-        <source src={src} />
         {caption && <track kind="captions" label="Video description" />}
       </video>
 
