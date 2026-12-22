@@ -15,7 +15,53 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-sky-500/20 selection:text-sky-700 dark:selection:text-sky-300">
-    <div id="root"></div>
+    <div id="root">
+      <div id="connectly-boot" style="position:fixed;inset:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#020617;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif;">
+        <div style="max-width:460px;width:100%;background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:24px;text-align:center;">
+          <p id="connectly-boot-title" style="margin:0 0 8px;font-size:18px;font-weight:700;color:#38bdf8;">Loading CONNECTLY…</p>
+          <p id="connectly-boot-msg" style="margin:0;font-size:13px;line-height:1.6;color:#94a3b8;">Starting application…</p>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var shown = false;
+        function showBootError(title, msg) {
+          var t = document.getElementById('connectly-boot-title');
+          var m = document.getElementById('connectly-boot-msg');
+          if (!t || !m) return;
+          shown = true;
+          t.textContent = title;
+          t.style.color = '#fb7185';
+          m.textContent = msg;
+        }
+        window.addEventListener('error', function (e) {
+          if (e && e.target && (e.target.tagName === 'SCRIPT')) {
+            showBootError(
+              'App script could not load',
+              'If this is hosted on GitHub Pages, make sure Settings → Pages → Source is set to "GitHub Actions" (not "Deploy from a branch"), so Vite builds the app before publishing.'
+            );
+            return;
+          }
+          if (e && e.message) {
+            showBootError('Startup Error', e.message);
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          if (!shown && e && e.reason) {
+            showBootError('Startup Error', String(e.reason && e.reason.message ? e.reason.message : e.reason));
+          }
+        });
+        setTimeout(function () {
+          if (document.getElementById('connectly-boot') && !shown) {
+            showBootError(
+              'CONNECTLY did not finish starting',
+              'On GitHub Pages, open Repository → Settings → Pages → Source and choose "GitHub Actions" so the site deploys the compiled dist/ folder instead of raw /src/main.tsx source code.'
+            );
+          }
+        }, 4500);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
