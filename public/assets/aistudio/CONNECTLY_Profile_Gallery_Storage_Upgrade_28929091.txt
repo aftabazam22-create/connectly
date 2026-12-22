@@ -1,0 +1,340 @@
+CONNECTLY — Profile, Gallery Upload, Firebase Storage & Account Settings Upgrade
+
+Google AI Studio Build Mode — Existing Project Repair Prompt
+
+You are a senior React/TypeScript, Firebase, UX, and security engineer.
+Continue the EXISTING CONNECTLY project. This is a repair and feature
+upgrade, not a rewrite. Inspect the actual project before editing.
+
+The screenshots show: - Account Settings has Profile, Privacy & Safety,
+Theme, Requests, and Account Status tabs. - Profile form currently asks
+for display name, website URL, bio, profile photo URL, cover image URL,
+and public location label. - The profile page shows profile details and
+a post composer. - Posting an image fails with: “Unable to upload file
+to Firebase Storage. Make sure Firebase Storage is enabled in your
+project console.” - The user wants people to select profile photos and
+post photos directly from their phone gallery, not paste image URLs. -
+The user wants more Facebook-like profile/account information fields,
+including location, website, hobbies/interests, education/work and
+relationship information, with privacy controls.
+
+CRITICAL RULES
+
+1.  Preserve all existing user accounts, Firestore records, posts,
+    routes, admin dashboard, branding, and working features.
+2.  Never reset or delete the Firebase project or database.
+3.  Do not fake uploads or save temporary blob URLs as permanent media.
+4.  Use the existing Firebase project and existing auth session.
+5.  Never make all user media publicly readable just to make images
+    display.
+6.  Never put service account keys or private secrets in client code.
+7.  Do not claim Firebase Storage is enabled unless the upload has been
+    tested successfully.
+8.  If a required Firebase Console action must be done by the project
+    owner, provide exact step-by-step instructions and show a clear
+    setup state in the app.
+9.  Keep the existing CONNECTLY visual identity, but improve the UI to
+    feel polished, original, and mobile-friendly.
+10. Do not copy Facebook’s exact UI, branding, or icons.
+
+PHASE 1 — FIX FIREBASE STORAGE UPLOAD ERROR
+
+First inspect: - Firebase initialization file. - Firebase app instance
+and Storage initialization. - Environment variables and Firebase
+configuration. - Current upload handlers for post images, profile
+photos, cover images, and videos. - Current Storage rules. - Whether the
+correct Storage bucket is configured. - Browser console and Firebase
+Storage error codes.
+
+Implement a single reusable upload service with: - Firebase Storage ref,
+uploadBytesResumable, and getDownloadURL (or equivalent current SDK
+methods). - Progress reporting. - Cancel/retry behavior where
+practical. - File type validation. - File size validation. - Clear error
+messages for storage/unauthorized, storage/bucket-not-found,
+storage/unknown, quota/network errors, and disabled Storage. - Unique
+safe object paths based on authenticated UID and generated IDs. - Save
+the Storage object path and appropriate media metadata to Firestore only
+after upload succeeds. - If Firestore write fails after upload, handle
+cleanup or retry safely. - Never store a local blob: URL as the
+permanent media URL. - Never trust a client-supplied UID; use the
+authenticated user UID. - Do not use arbitrary user-provided external
+image URLs as the primary profile photo upload method.
+
+Firebase Console setup instructions
+
+If Storage has not been created: 1. Open Firebase Console and select the
+exact CONNECTLY project. 2. Open Build → Storage. 3. Click Get started.
+4. Choose an appropriate location and confirm the project configuration.
+5. Check the Storage bucket shown in the console. 6. Ensure the app’s
+Firebase config points to the correct bucket. 7. Publish secure Storage
+rules. 8. Test a small image upload from the app.
+
+Do not invent a bucket name. Read it from the actual project
+configuration/console and tell the developer where to copy it. Explain
+that enabling Storage may require billing or plan configuration
+depending on Firebase’s current requirements and project region. Do not
+bypass Firebase billing/security controls.
+
+Secure Storage rules
+
+Write and explain secure rules: - Deny by default. - Only authenticated
+users can upload to their own user folder. - Profile photo path should
+be scoped to users/{uid}/profile/.... - Cover image path should be
+scoped to users/{uid}/cover/.... - Post media path should be scoped to
+users/{uid}/posts/... or a documented post-owned path. - Reels/videos
+must have a clear size limit consistent with the UI. - Validate content
+type and size. - Prevent users from overwriting another user’s files. -
+Restrict delete/update to the owner or trusted moderation process. - Do
+not make private media publicly accessible. - Ensure reads are
+consistent with profile/post audience privacy. If public download URLs
+are used, explain their bearer-token nature and implement a safer access
+approach for private media. - Provide emulator tests for allowed and
+denied uploads.
+
+PHASE 2 — PHONE GALLERY PICKER FOR PROFILE AND COVER PHOTOS
+
+Replace the profile photo URL text field with: - Current profile photo
+preview. - “Choose from Gallery” button. - “Take Photo” option only when
+supported and explicitly selected by the user. - Upload progress. -
+Crop/position preview where practical. - Save/Cancel controls. - Remove
+photo option with confirmation and fallback avatar.
+
+Use a real browser file input: - accept="image/*" - Use a user-initiated
+click to open the system file picker. - On Android Chrome, this should
+allow selecting from Gallery/Photos or available file sources. - Do not
+try to access the gallery without user action. - Do not request broad
+device storage permission unnecessarily. - Validate actual file MIME
+type and size after selection. - Support JPG, PNG, and WebP; support
+HEIC only if the app can reliably decode/display it, otherwise show a
+helpful message. - Generate a preview with a temporary object URL and
+revoke it when no longer needed. - Upload the original/processed file to
+Firebase Storage and persist the final Storage path/reference. - Do not
+save preview blob URLs in Firestore.
+
+Add the same gallery picker behavior for: - Cover image. - Post
+photo(s). - Post video. - Reels video. - Group and Page cover/profile
+images, if those modules exist.
+
+For post images: - Support multiple image selection. - Preview
+thumbnails. - Remove selected item before upload. - Show upload progress
+for each item. - Reorder images if feasible. - Retry failed items
+without duplicating successful uploads. - Show a clear limit for file
+size and count.
+
+PHASE 3 — EXPAND PROFILE INFORMATION
+
+Create an organized Profile Details page with sections and optional
+fields.
+
+Basic information
+
+-   Display name.
+-   Username/handle (unique, validated).
+-   Profile photo.
+-   Cover photo.
+-   Bio/About (with sensible character limit).
+-   Pronouns only if the user voluntarily chooses to add them.
+-   Birthday/date of birth only if truly needed; protect it by default
+    and do not show full birth date publicly.
+-   City/town (optional).
+-   Country (optional).
+-   Website/personal link (optional).
+
+Work and education
+
+-   Current workplace (optional).
+-   Job title (optional).
+-   Previous workplace (optional).
+-   School/college/university (optional).
+-   Degree/course (optional).
+-   Study subject (optional).
+-   Graduation year (optional).
+-   Each item should have visibility controls.
+
+Places and life details
+
+-   Current city (optional).
+-   Hometown (optional).
+-   Places lived (optional).
+-   Public location must be a user-entered city/region only.
+-   Never collect or publish precise GPS coordinates by default.
+-   Never show live location unless a separate explicit, temporary
+    opt-in feature is implemented.
+
+Interests and hobbies
+
+-   Hobbies.
+-   Interests.
+-   Favorite topics.
+-   Favorite music/movies/books (optional).
+-   Favorite sports/activities (optional).
+-   Allow users to add/remove tags.
+-   Use safe length and item limits.
+
+Relationship information
+
+-   Optional relationship status field, such as “Prefer not to say”,
+    “Single”, “In a relationship”, or “Married”, only if appropriate for
+    the app’s age policy and local legal requirements.
+-   Default visibility must be “Only Me” or hidden.
+-   Never require this information.
+-   Do not ask for partner details or publish another person’s identity
+    without their consent.
+-   Do not add wedding planning, spouse discovery, or matchmaking
+    features.
+-   If the platform supports minors, use age-appropriate defaults and
+    consider omitting relationship status for younger users.
+
+Profile customization
+
+-   Featured photos, if implemented with explicit privacy settings.
+-   Pinned post, if implemented.
+-   Profile theme/accent customization using safe preset choices.
+-   Intro card with selected profile facts.
+-   Preview profile as Public / Followers / Only Me where possible.
+
+PHASE 4 — PRIVACY CONTROLS FOR EVERY PROFILE FIELD
+
+Every optional profile field must have an explicit audience selector: -
+Public. - Followers/Friends. - Only Me.
+
+Do not rely only on frontend hiding. Enforce access in backend
+queries/rules or use a secure profile-publication model: - Public
+profile document contains only fields allowed to be public. - Private
+profile document stores private fields and is readable only by
+owner/authorized viewers. - Do not send private fields to the browser
+and then hide them with CSS. - Avoid putting sensitive fields in a
+public document. - Ensure search and member directory return only
+allowed public fields. - Add a “View as public” preview. - Add controls
+to disable public profile discovery if supported. - Provide clear
+privacy explanations before saving.
+
+PHASE 5 — ACCOUNT SETTINGS
+
+Improve existing tabs without removing them.
+
+Profile
+
+-   Edit basic info.
+-   Profile and cover photo gallery upload.
+-   Work and education.
+-   Places lived.
+-   Interests and hobbies.
+-   Relationship status, if age-appropriate.
+-   Website and optional links.
+-   Per-field privacy controls.
+
+Privacy & Safety
+
+-   Public/private profile.
+-   Who can follow.
+-   Who can send message requests.
+-   Who can comment.
+-   Who can tag/mention.
+-   Who can see friends/followers list.
+-   Who can see birthday and location.
+-   Blocked users list.
+-   Muted users list.
+-   Report history/status where appropriate.
+-   Active sessions/security info only if supported safely.
+
+Theme
+
+-   Light/dark/system.
+-   Accent theme presets.
+-   Save preference persistently.
+
+Requests
+
+-   Friend/follow requests.
+-   Message requests.
+-   Group/page invitations.
+-   Pending verification requests if available.
+
+Account Status
+
+-   Email verification status.
+-   Account status.
+-   Account deactivation request.
+-   Account deletion request.
+-   Data export request if implemented.
+-   Explain consequences before irreversible actions.
+
+PHASE 6 — PROFILE PAGE UI
+
+Create a responsive, original CONNECTLY profile layout: - Cover image
+with safe fallback. - Profile avatar overlapping cover area. - Display
+name and username. - Bio and public intro details. - Add
+Friend/Follow/Message actions according to relationship and privacy. -
+Followers/following counts. - Tabs: Posts, About, Photos, Videos, Reels
+(only if implemented). - About page grouped into Work & Education,
+Places, Interests, and Basic Information. - Each section only shows
+fields the viewer is allowed to see. - Owner sees Edit Profile button. -
+Other users never see edit controls. - Empty states for profiles with no
+posts or photos. - Good mobile layout with no horizontal overflow.
+
+PHASE 7 — POST COMPOSER MEDIA UPLOAD
+
+Ensure the existing composer can: - Publish text-only post without
+requiring Storage. - Upload one or multiple photos from phone gallery. -
+Upload video from phone gallery. - Preview media before publishing. -
+Show upload progress and errors. - Choose audience: Public,
+Followers/Friends, Only Me. - Save drafts locally or remotely only with
+a clearly documented privacy approach. - Publish only after required
+media uploads complete. - Save the post with real Storage object
+references and Firestore data. - Allow edit/delete of own post. - Keep
+private media protected. - Never create a post that claims an upload
+succeeded when it failed.
+
+If Storage is not enabled, text-only posts should still work. For
+image/video posts, show a clear “Media uploads need Firebase Storage
+setup” message and a help link/instructions.
+
+PHASE 8 — DATABASE MIGRATION AND DATA SAFETY
+
+Inspect the existing Firestore schema before writing migrations.
+
+Suggested user structure: users/{uid}: - displayName - username -
+photoPath - coverPath - bio - website - createdAt - updatedAt -
+profileVisibility - publicProfileFields (only safe fields) -
+accountStatus
+
+Private profile data should be separated, e.g.:
+users/{uid}/private/profileDetails: - birthday (if collected) -
+currentCity - hometown - workplaces - education - interests - hobbies -
+relationshipStatus - fieldVisibility map - updatedAt
+
+Use a schema version and backward-compatible migration. Existing users
+must continue to display correctly even if fields are missing. Do not
+overwrite existing values with empty strings. Do not create duplicate
+usernames. Use trusted transactions/Cloud Functions for unique username
+claims.
+
+PHASE 9 — TESTING
+
+Required tests: 1. Select profile photo from Android phone gallery. 2.
+Upload profile photo successfully to Firebase Storage. 3. Reload page
+and verify photo persists. 4. Select and upload cover photo. 5. Publish
+a text-only post while Storage is unavailable. 6. Attempt photo post
+while Storage is unavailable and verify clear error. 7. Enable Storage
+and publish photo post. 8. Reload and verify media persists. 9. Verify
+another user cannot overwrite the current user’s profile media. 10.
+Verify private fields are not returned to public viewers. 11. Verify
+public fields display correctly. 12. Verify missing fields do not break
+old profiles. 13. Verify mobile layout at narrow widths. 14. Verify
+Firestore and Storage rules in Firebase Emulator Suite. 15. Run
+TypeScript, lint, build, and relevant tests.
+
+PHASE 10 — DELIVERY REPORT
+
+At completion, report: - Root cause of Firebase Storage error. - Exact
+Firebase Console actions still required by the owner. - Exact files
+changed. - New Firestore fields/collections and migrations. - Storage
+rules and Firestore rules added/changed. - Tests actually run and their
+results. - Features not yet configured. - Whether gallery upload was
+verified on Android browser. - Whether photo persists after reload.
+
+Start now by inspecting the existing CONNECTLY project and diagnosing
+the Firebase Storage upload error. Then implement the phases in order.
+Do not stop after writing a plan; make the actual code changes in the
+existing project.

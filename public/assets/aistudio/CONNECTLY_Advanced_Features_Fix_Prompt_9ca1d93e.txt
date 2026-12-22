@@ -1,0 +1,423 @@
+CONNECTLY — Advanced Social Features & Bug Fix Master Prompt
+
+Google AI Studio Build Mode | Phase 3 Upgrade
+
+You are continuing an existing CONNECTLY social networking application.
+This is an upgrade to the current project, not a new project. First
+inspect the existing source code, routes, components, Firebase setup,
+Firestore schema, Storage rules, and current navigation. Preserve
+working features, existing users, authentication, database records,
+admin dashboard, and current branding.
+
+The current app already has a dark navy/blue interface, bottom
+navigation (Home, Reels, Friends, Chat, Profile), a Reels upload/view
+screen, Firebase integration, and a post composer. The current Reels
+screen displays a message that videos must be 50 MB or smaller. The user
+reports that Reels video sound is not working. Diagnose and fix the real
+cause rather than hiding the symptom.
+
+1. Non-negotiable implementation rules
+
+-   Do not replace the project or remove existing functionality.
+-   Do not reset, delete, or overwrite production user data.
+-   Do not create fake users, fake posts, fake call states, or fake
+    success messages.
+-   Use the existing Firebase project and current authentication.
+-   Use Firestore for persistent structured data and Firebase Storage
+    for media.
+-   Use Cloud Functions or a trusted backend for privileged operations
+    and call-token creation.
+-   Never put private API keys, service-account credentials, or provider
+    secrets in frontend code.
+-   Do not claim a feature is complete unless it is implemented and
+    tested.
+-   If a required external provider is not configured, create a clearly
+    labelled setup requirement and do not simulate a working call.
+-   Keep TypeScript strict and fix build/runtime errors.
+-   Before editing, summarize the existing architecture and identify the
+    likely Reels audio failure points.
+-   Implement in phases, verify each phase, and keep the app runnable.
+
+2. Fix Reels sound — investigate before changing code
+
+Inspect the full Reels upload, storage, retrieval, and playback
+pipeline.
+
+Check: 1. Whether the original uploaded video contains an audio track.
+2. Whether upload code accidentally strips audio or converts the video
+incorrectly. 3. Whether the accepted MIME types and file extensions
+include supported video-with-audio formats. 4. Whether the uploaded
+object in Firebase Storage is the original video or a silent
+thumbnail/preview. 5. Whether the playback component uses the correct
+download URL and video MIME type. 6. Whether the video element has muted
+permanently set, or is being muted by application state. 7. Whether
+volume, muted, defaultMuted, playsInline, and controls are handled
+correctly. 8. Whether browser autoplay policy blocks sound. Browsers
+commonly prevent autoplay with sound until a user gesture. 9. Whether a
+global mute state, route transition, or component re-render resets
+sound. 10. Whether the video player is being recreated on every render.
+11. Whether Android Chrome/WebView behavior requires inline playback or
+a user tap. 12. Whether the app handles play() promise rejection and
+media errors.
+
+Implement: - A visible mute/unmute button on every Reel. - A visible
+volume control where practical. - A clear first-play interaction: user
+taps the Reel or sound button to enable audio. - Do not promise audible
+autoplay when browser policy blocks it. - When a user unmutes one Reel,
+update the active playback state consistently without unexpectedly
+unmuting every other Reel. - Pause or stop off-screen Reels so multiple
+videos do not play audio simultaneously. - Pause playback when leaving
+the Reels screen or when the app is backgrounded, where supported. -
+Preserve the video’s original audio track during upload. - Show loading,
+buffering, playback-error, and retry states. - Show a useful message if
+the uploaded source has no audio track. - Keep video playback accessible
+with captions/subtitles support when available. - Respect data-saving
+settings and avoid downloading every Reel at once.
+
+Add a diagnostic helper or test procedure that verifies: - Video URL
+loads. - Media canplay/canplaythrough events occur. - Audio is not
+forcibly muted by app state. - play() failures are caught and
+explained. - The file actually contains an audio stream when a reliable
+metadata inspection service is configured.
+
+Do not try to inspect video streams with unreliable browser-only
+assumptions. If reliable audio-track detection requires a backend media
+inspection service, document and implement that integration boundary. Do
+not silently transcode or strip tracks.
+
+3. Complete Create Post composer
+
+Create a polished, original CONNECTLY composer. It should be familiar
+and easy to use but must not copy Facebook’s exact layout, icons,
+wording, or visual design.
+
+Post types
+
+-   Text-only post.
+-   Single photo.
+-   Multiple photos.
+-   Video.
+-   Text with photo/video.
+-   Background text post with selectable accessible backgrounds.
+-   Link preview, only when safely supported.
+-   Optional poll with question and answer choices.
+-   Optional feeling/activity.
+-   Optional check-in/location.
+-   Optional tag/mention people.
+-   Optional hashtags.
+
+Composer fields and controls
+
+-   Current user’s profile photo and display name.
+-   Audience selector: Public, Followers/Friends, Only Me, and custom
+    audience only if implemented securely.
+-   Text area with character guidance.
+-   Photo/video picker and upload preview.
+-   Remove/reorder media before publishing.
+-   Upload progress, cancel, retry, and validation.
+-   Feeling/activity selector.
+-   Tag people selector with search and consent-aware tagging controls.
+-   Location/check-in selector; never request or publish precise
+    location automatically.
+-   Hashtag entry and suggestions.
+-   Background selector for text-only posts.
+-   Poll builder with options and optional expiry.
+-   Content warning option if the platform supports it.
+-   Alt text field for images.
+-   Caption field for videos.
+-   Draft save and restore.
+-   Preview before publishing.
+-   Publish button with loading and disabled states.
+-   Clear validation messages and success/failure feedback.
+
+Audience and privacy
+
+-   Public: readable by everyone according to platform rules.
+-   Followers/Friends: only the intended relationship audience.
+-   Only Me: only the author.
+-   Custom audience: implement only if backend rules can enforce it;
+    otherwise omit it.
+-   Audience selection must be enforced by Firestore/Storage rules or
+    trusted backend queries, not just hidden in the UI.
+-   Never expose private media through public Storage URLs without an
+    access strategy.
+
+After publishing
+
+Each post should support: - Like/unlike and other configured
+reactions. - Comments and threaded replies. - Edit own post. - Delete
+own post with confirmation. - Share/repost with clear attribution and
+original visibility enforcement. - Save/bookmark. - Copy post link. -
+Report post. - Hide post / see fewer posts where supported. - Manage
+audience if allowed. - View engagement details only when authorized.
+
+4. Reactions and comments
+
+Implement: - Like and optional reaction picker (e.g. Like, Love, Care,
+Haha, Wow, Sad, Angry) with original CONNECTLY styling. - Prevent
+duplicate reactions by the same user. - Comments and nested replies with
+sensible depth limits. - Edit/delete own comments. - Report comment. -
+Comment privacy must never exceed the post’s visibility. - Pagination
+for long comment threads. - Real-time updates with listener cleanup. -
+Server-validated counters or safe transactions. - Accessible labels and
+keyboard support.
+
+5. CONNECTLY design direction
+
+Create a distinctive identity, not a Facebook clone.
+
+-   Keep the existing CONNECTLY blue/cyan accent and dark navy theme,
+    but improve spacing, hierarchy, contrast, and mobile usability.
+-   Add light/dark theme support if already present; do not break saved
+    theme preference.
+-   Create a distinctive post composer with a clean card, clear media
+    actions, and a compact audience control.
+-   Use consistent iconography and original visual details.
+-   Mobile-first responsive layout.
+-   On mobile use the existing bottom navigation.
+-   On desktop use a refined sidebar and centered feed column.
+-   Do not make the Reels screen the default Home page.
+-   Home should open to the social feed.
+-   Reels remains a separate navigation destination.
+-   Add loading skeletons, empty states, error states, and accessible
+    focus states.
+-   Respect reduced-motion settings.
+-   Avoid excessive animations, clutter, or tiny touch targets.
+
+6. One-to-one audio and video calling
+
+Add one-to-one voice and video calling between authenticated CONNECTLY
+users.
+
+Important architecture
+
+Use a reputable real-time communication provider (recommended for
+production) or a properly implemented WebRTC architecture with secure
+signaling and STUN/TURN infrastructure. Do not build fake call UI that
+pretends to connect. Do not expose provider secrets or permanent tokens
+in client code.
+
+Before implementation: - Inspect available backend and current Firebase
+setup. - Choose a provider only if its SDK and credentials can be
+configured. - If provider credentials are absent, build the UI and
+backend integration boundary, display “Calls are not configured yet,”
+and provide exact setup steps. - Generate short-lived access tokens only
+from a trusted Cloud Function/backend after authenticating and
+authorizing the caller. - Never trust a client-supplied caller ID or
+callee ID without verification. - Verify that both users are permitted
+to communicate (block settings, message/call privacy, account status).
+
+Call features
+
+-   Start voice call from a user’s profile and conversation.
+-   Start video call from a user’s profile and conversation.
+-   Incoming call screen with caller identity and profile image.
+-   Accept and reject.
+-   Cancel outgoing call.
+-   End call.
+-   Mute/unmute microphone.
+-   Enable/disable camera.
+-   Switch front/back camera on supported devices.
+-   Speaker route control where supported.
+-   Connection status: calling, ringing, connecting, connected,
+    reconnecting, ended, failed.
+-   Call duration timer only while connected.
+-   Missed-call notification.
+-   Call history with date, direction, duration, and status.
+-   Permission explanation before requesting microphone/camera.
+-   Handle permission denied, device unavailable, poor network, and
+    provider errors.
+-   Clean up media tracks and peer connections after a call.
+-   Prevent duplicate simultaneous incoming/outgoing calls.
+-   Provide a safe fallback if the browser/device does not support
+    calls.
+
+Privacy and safety
+
+-   Users can control who may call them: Everyone, Followers/Friends, or
+    Nobody, depending on implemented relationship rules.
+-   Respect blocks and message restrictions.
+-   Do not reveal a user’s online status unless they enable it.
+-   Do not record calls by default.
+-   Do not save microphone/camera media.
+-   Provide a clear end-call control.
+-   Never request camera/microphone permission before the user starts a
+    call.
+-   Add report/block controls from call details.
+-   Do not claim calls are end-to-end encrypted unless the selected
+    provider and architecture actually support it and this has been
+    verified.
+
+7. Firestore data model additions
+
+Inspect existing schema first. Extend it compatibly; do not duplicate
+existing collections unnecessarily.
+
+Suggested additions:
+
+posts/{postId}
+
+-   authorId
+-   text
+-   media: array of objects containing storagePath, mediaType,
+    download/access strategy, thumbnailPath, altText, duration if video
+-   audience
+-   feeling
+-   activity
+-   locationLabel (optional, user supplied)
+-   taggedUserIds
+-   hashtags
+-   backgroundStyle
+-   pollId (optional)
+-   createdAt
+-   updatedAt
+-   serverManagedCounts only if maintained by trusted backend
+
+posts/{postId}/reactions/{uid}
+
+-   userId
+-   reactionType
+-   createdAt
+
+posts/{postId}/comments/{commentId}
+
+-   authorId
+-   text
+-   parentCommentId
+-   createdAt
+-   updatedAt
+-   moderationStatus
+
+users/{uid}/callSettings
+
+-   allowedCallers
+-   camera/microphone preferences only if necessary
+-   updatedAt
+
+callSessions/{callId}
+
+-   callerId
+-   calleeId
+-   callType: voice or video
+-   status
+-   providerRoomId or safe session reference
+-   createdAt
+-   ringingAt
+-   acceptedAt
+-   endedAt
+-   durationSeconds (trusted backend-derived)
+-   endedBy
+-   failureCode (non-sensitive)
+-   never store provider secrets or raw media
+
+users/{uid}/callHistory/{callId}
+
+-   callId
+-   otherUserId
+-   callType
+-   direction
+-   status
+-   createdAt
+-   durationSeconds
+
+Use server timestamps. Keep call signaling data short-lived and restrict
+access to the two participants and trusted backend. Add scheduled
+cleanup for expired signaling documents. Do not store unbounded arrays.
+
+8. Security rules and trusted backend
+
+Update Firestore and Storage rules carefully: - Deny by default. - Users
+can create only their own posts. - Users can edit/delete only their own
+posts, except authorized moderation actions. - Audience restrictions
+must be enforced for reads. - Only authorized users can read/write
+comments and reactions for a visible post. - Users cannot edit
+server-owned counters, roles, verification state, or moderation state. -
+Only call participants can read their call session and permitted call
+history. - Only trusted backend can create provider tokens, set
+privileged call state, or update trusted duration. - Enforce
+blocked-user and call privacy restrictions. - Storage rules must
+validate ownership, MIME type, and size. - Restrict video upload size
+consistently with the current product limit, and make the limit visible
+in the UI. - Do not make all Storage files public just to fix
+playback. - Provide Firestore indexes and emulator tests.
+
+9. Notifications
+
+Add in-app notifications for: - Reactions. - Comments and replies. -
+Mentions/tags. - Friend/follow requests and accepted requests. - New
+messages. - Incoming calls and missed calls. - Group/page activity if
+already implemented.
+
+Use trusted backend creation where needed. Avoid duplicate
+notifications. Respect user notification settings. Push notifications
+require correct Firebase Cloud Messaging setup and platform permissions.
+
+10. Test plan — required before declaring complete
+
+Reels audio tests
+
+-   Upload a known video with audio.
+-   Upload a video with no audio.
+-   Confirm the original audio is preserved.
+-   Test mute/unmute.
+-   Test tap-to-play with sound.
+-   Test autoplay blocked by browser policy.
+-   Test switching between multiple Reels.
+-   Confirm only the active Reel plays.
+-   Test leaving and returning to Reels.
+-   Test Android Chrome and at least one desktop browser.
+-   Test upload/download errors and unsupported formats.
+
+Post composer tests
+
+-   Publish text-only post.
+-   Publish photo post.
+-   Publish multi-photo post.
+-   Publish video post with sound.
+-   Publish background text post.
+-   Add hashtags, tags, feeling/activity, and optional location.
+-   Test all audience settings with separate test accounts.
+-   Edit and delete own post.
+-   Verify another user cannot edit/delete it.
+-   Like/unlike, comment/reply, save, share, report.
+-   Verify private content is not exposed through direct URLs or search.
+
+Calling tests
+
+-   Call between two separate authenticated test accounts and devices.
+-   Test voice call and video call.
+-   Test accept/reject/cancel/end.
+-   Test microphone/camera permission denied.
+-   Test no network and network interruption.
+-   Test blocked users and call privacy settings.
+-   Confirm media tracks are stopped after call.
+-   Confirm no fake “connected” state is shown without a real provider
+    connection.
+
+General tests
+
+-   Verify mobile layout at narrow screen widths.
+-   Verify desktop layout.
+-   Verify Firebase security rules in Emulator Suite.
+-   Run TypeScript, lint, build, and relevant tests.
+-   Check browser console and Firebase logs.
+-   Report exactly what passed and what remains blocked.
+
+11. Required delivery process
+
+Phase A: Inspect existing project and diagnose Reels audio issue. Phase
+B: Fix and test Reels audio. Phase C: Upgrade Create Post composer and
+post actions. Phase D: Add real audio/video calling integration and
+privacy controls. Phase E: Update Firestore/Storage rules, indexes,
+notifications, and tests. Phase F: Final mobile/desktop polish and
+deployment notes.
+
+At the end of each phase: - List exact files changed. - Explain the root
+cause of each bug fixed. - List Firebase configuration needed. - List
+provider configuration needed. - List tests run and actual results. -
+List any feature that is still not active. - Do not proceed by claiming
+success without evidence.
+
+Start now with Phase A. Inspect the existing CONNECTLY codebase and
+diagnose the Reels sound problem. Then implement Phase B, keeping the
+project runnable. Continue with the remaining phases in order.

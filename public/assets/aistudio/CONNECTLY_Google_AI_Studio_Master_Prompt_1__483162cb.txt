@@ -1,0 +1,391 @@
+CONNECTLY — Google AI Studio Master Development Prompt
+
+You are a senior full-stack architect, product designer, Firebase
+engineer, security engineer, and QA lead. Build CONNECTLY: a polished,
+production-minded, global social networking platform inspired by the
+broad feature set of major social networks. Do not copy another
+company’s branding, proprietary UI, or assets. Create an original
+CONNECTLY identity.
+
+1. Product goal
+
+Build a responsive social platform for the public, initially as a web
+app/PWA that works beautifully on Android phones, iPhones, tablets, and
+desktop browsers. Structure the code so it can later be packaged for
+Android and iOS using a suitable wrapper or rebuilt as native mobile
+clients without changing the backend.
+
+This is a real application, not a static mockup. Buttons and forms must
+work. Use persistent Firebase services, real authentication, real
+database reads/writes, real file uploads, and clear loading/error/empty
+states. Never pretend a feature works when it is only a placeholder.
+
+2. Technology
+
+Use: - React + TypeScript for the client. - A clean, modular component
+architecture. - Firebase Authentication for sign-in and account
+management. - Cloud Firestore as the primary persistent database. -
+Firebase Storage for user-uploaded images and videos. - Cloud Functions
+for trusted server-side operations, notifications, counters, moderation
+workflows, and scheduled cleanup. - Firebase Cloud Messaging for push
+notifications where supported. - Firebase App Check where supported. -
+Firebase Hosting or an equivalent deployment target. - Use current
+stable compatible SDKs and document versions.
+
+If a requested service is unavailable in the current AI Studio
+environment, do not fake it. Build the integration boundary, explain the
+exact configuration needed, and keep the rest of the app runnable.
+
+3. Brand and design
+
+Brand name: CONNECTLY Tagline: Connect Everyone. Use the supplied
+CONNECTLY symbol/logo asset if available. Do not add text inside the
+symbol itself.
+
+Design direction: - Premium, clean, modern social app. - Responsive
+mobile-first layout. - Calm blue/cyan accent palette, accessible
+contrast, readable typography. - Light and dark themes with a user
+preference saved to their account/device. - Rounded cards, subtle
+shadows, consistent spacing, refined icons. - Avoid clutter, excessive
+gradients, flashy animations, and cheap-looking effects. - Use skeleton
+loaders, toast messages, confirmation dialogs, and helpful empty
+states. - Bottom navigation on mobile; sidebar/top navigation on larger
+screens. - Respect reduced-motion preferences and accessibility
+requirements.
+
+4. Authentication and account system
+
+Implement: - Email and password registration. - Email and password
+login. - Email verification. - Forgot-password and reset-password
+flow. - Optional Google sign-in only if correctly configured. - Secure
+logout. - Session persistence using Firebase’s supported auth
+persistence. - Protected routes and role-based access. - Unique username
+validation and profile setup. - Profile photo upload. - Account
+settings: name, username, bio, birthday (optional), location (optional),
+website (optional). - Privacy settings: public/private account, who can
+message, who can comment, who can tag, and discoverability. - Account
+deactivation and account deletion request with clear confirmation and
+documented retention behavior. - Do not store plaintext passwords or
+custom password copies in Firestore. - Do not collect unnecessary
+sensitive personal information.
+
+For younger users, use age-appropriate defaults, privacy-protective
+settings, reporting/blocking tools, and any legally required age
+controls. Do not enable public location sharing by default.
+
+5. Main social feed
+
+Create: - Home feed with posts from followed accounts and recommended
+public content. - Chronological feed option. - Post composer with text,
+image, and video upload. - Multiple images per post where practical. -
+Post visibility: public, followers, or private. - Edit and delete own
+posts. - Like/unlike. - Comments and replies. - Comment edit/delete by
+author and moderation controls. - Save/bookmark posts. - Share posts
+within CONNECTLY using a safe share flow. - Hashtags and mentions. -
+Post detail page. - Report post/comment. - Pagination or cursor-based
+loading; never load the entire database at once. - Empty, offline,
+permission-denied, and retry states.
+
+Use Firestore transactions or trusted Cloud Functions for counters where
+needed. Prevent duplicate likes and duplicate actions.
+
+6. Profiles, friends, and following
+
+Implement: - Public profile page. - Profile picture and cover image. -
+Bio and optional profile details. - Followers and following lists. -
+Follow/unfollow. - Friend requests and accept/decline, if using a
+friends model. - Remove follower, unfollow, block, and unblock. - User
+search by display name or username. - Mutual connections where privacy
+permits. - Profile activity and public posts. - Privacy-aware profile
+visibility.
+
+Clearly distinguish between “follow” and “friend” so the product
+behavior is consistent.
+
+7. Stories
+
+Implement: - Image/video stories with expiry time. - Story viewer with
+next/previous navigation. - Story view list visible only to the story
+owner. - Story privacy controls. - Delete own story. - Expire stories
+automatically using a trusted scheduled backend process. - Validate file
+type and file size. - Do not claim a story has expired until backend
+state confirms it.
+
+8. Short videos / Reels
+
+Implement: - Vertical short-video feed. - Upload video with caption and
+optional hashtags. - Like, comment, save, share, follow creator. - Basic
+playback controls and accessible captions support where possible. -
+Report and moderation options. - Cursor-based loading and
+bandwidth-conscious thumbnails. - Video upload progress and retry. - Do
+not attempt expensive transcoding in the browser. Use a suitable managed
+video service or documented backend pipeline if transcoding is required.
+
+9. Messenger
+
+Implement secure authenticated one-to-one messaging: - Conversation
+list. - Start conversation from a profile. - Text messages. - Image
+attachments with validation. - Sent time and read status where
+appropriate. - Unread count. - Block/report controls. - Message request
+controls for users who do not follow each other. - Pagination for
+message history. - Real-time updates using Firestore listeners with
+careful cleanup. - User-friendly offline/retry states.
+
+Do not claim end-to-end encryption unless it is actually implemented and
+independently reviewed. Do not expose private messages to admins through
+ordinary UI. Define a narrow, documented abuse-report process.
+
+10. Groups and Pages
+
+Groups: - Create public or private groups. - Group description, cover
+image, and rules. - Join/leave requests. - Group roles: owner, admin,
+moderator, member. - Group posts, comments, member list, reports, and
+moderation queue.
+
+Pages: - Create public pages. - Page name, handle, category, profile
+image, cover image, description. - Follow page. - Page posts. - Page
+admins and role permissions. - Report page and block page content where
+applicable.
+
+11. Live streaming, voice/video calling, marketplace
+
+Treat these as advanced modules and do not fake them.
+
+Live streaming: - Integrate a reputable managed streaming provider. -
+Host, viewer, moderator roles. - Live comments and reactions. - Report,
+block, mute, end-stream controls. - Secure server-side token creation. -
+Never expose provider secrets in client code.
+
+Voice/video calling: - Use a reputable calling provider or a properly
+implemented WebRTC signaling architecture. - Incoming call screen,
+accept/reject, mute, camera toggle, hang up. - Permissions and network
+error handling. - Secure signaling and short-lived credentials. - Do not
+claim calls work until tested across real devices and networks.
+
+Marketplace: - Product listings with photos, title, description, price,
+category, and seller profile. - Search and category filters. -
+Buyer-seller messaging. - Report listing and seller. - Clear warning
+that CONNECTLY does not verify every seller or guarantee transactions
+unless a real verification/escrow process exists. - No payment
+processing unless a compliant payment provider is configured.
+
+12. Notifications
+
+Implement in-app notifications for: - New follower/friend request. -
+Accepted friend request. - Likes and comments. - Mentions and replies. -
+Messages and message requests. - Group/page activity. - Live stream
+alerts, if live streaming is configured.
+
+Use Cloud Functions for trusted notification creation. Avoid sending
+duplicate notifications. Add notification preferences and mark-as-read
+functionality. Push notifications must be opt-in and configured
+correctly.
+
+13. Search and discovery
+
+Implement: - Search users, posts, hashtags, groups, and pages. - Recent
+searches stored with privacy controls. - Explore page with categories
+and popular public content. - Safe recommendations based on permitted
+public activity. - Do not expose private profiles, private posts,
+private groups, or private messages through search.
+
+14. Creator dashboard and verification
+
+Creator dashboard: - Profile views, post reach, engagement, follower
+growth, and content performance. - Clearly label estimates and only show
+metrics supported by real data. - No fake revenue or monetization
+numbers.
+
+Verification: - Verified badge status. - Application/request flow. -
+Admin review queue. - Document-handling must use secure restricted
+storage and a clear retention policy; avoid collecting identity
+documents unless truly necessary and legally reviewed. - Never grant a
+badge merely because a client-side field says verified.
+
+15. Admin and moderation dashboard
+
+Create a protected admin dashboard with: - User lookup and account
+status. - Reports queue for posts, comments, profiles, groups, pages,
+and listings. - Review, dismiss, remove content, warn, suspend, and ban
+actions. - Moderator/admin roles with least-privilege permissions. -
+Audit log for sensitive admin actions. - Basic platform health and usage
+metrics. - Verification request review. - Support contact/configuration
+page.
+
+Admin role must be assigned only through a trusted server-side process
+or Firebase custom claims. Never let a user make themselves an admin by
+editing Firestore. Do not place admin secrets in frontend code.
+
+16. Database design
+
+Design a scalable Firestore structure. You may refine it, but document
+every collection and field. Suggested collections:
+
+-   users/{uid}
+-   usernames/{username}
+-   posts/{postId}
+-   posts/{postId}/comments/{commentId}
+-   posts/{postId}/likes/{uid}
+-   users/{uid}/followers/{followerUid}
+-   users/{uid}/following/{followingUid}
+-   friendRequests/{requestId}
+-   conversations/{conversationId}
+-   conversations/{conversationId}/messages/{messageId}
+-   users/{uid}/conversations/{conversationId}
+-   stories/{storyId}
+-   storyViews/{storyId}/viewers/{uid}
+-   reels/{reelId}
+-   groups/{groupId}
+-   groups/{groupId}/members/{uid}
+-   pages/{pageId}
+-   pages/{pageId}/admins/{uid}
+-   notifications/{notificationId}
+-   reports/{reportId}
+-   savedPosts/{uid}/items/{postId}
+-   marketplaceListings/{listingId}
+-   verificationRequests/{requestId}
+-   adminAuditLogs/{logId}
+-   appConfig/{documentId}
+
+Use document references/IDs consistently. Add createdAt and updatedAt
+timestamps. Define indexes required by queries. Avoid unbounded arrays
+and giant documents. Use subcollections for growing lists. Use server
+timestamps for trusted time fields.
+
+For every collection, specify: - Purpose. - Required fields and types. -
+Who can read. - Who can create. - Who can update. - Who can delete. -
+Which operations must go through Cloud Functions.
+
+17. Security rules and data protection
+
+Write complete Firestore and Storage security rules, not permissive test
+rules.
+
+Requirements: - Deny by default. - Users can edit only allowed fields on
+their own profile. - Users cannot edit roles, verification status,
+counters, moderation status, or server-owned timestamps. - Only
+authenticated authorized users can access private data. - Only
+conversation participants can read/write permitted conversation
+content. - Only owners/admins/moderators can manage their groups/pages
+within their role. - Validate ownership, field types, allowed values,
+and file metadata. - Restrict upload size and MIME types. - Prevent
+public access to private files. - Add App Check where supported. - Use
+Cloud Functions for privileged operations. - Never include Firebase
+service account keys, private API keys, or provider secrets in client
+code. - Provide emulator-based security tests and a clear explanation of
+every rule.
+
+18. Reliability, persistence, and backups
+
+Data must persist in Firebase, not only in React state, localStorage, or
+mock arrays.
+
+Implement: - Real Firestore writes and reads. - Correct loading,
+success, and failure handling. - Offline behavior using supported
+Firebase persistence carefully. - Retry handling for transient
+failures. - Server-side validation for important operations. - Scheduled
+backup/export strategy for critical Firestore data. - Storage
+backup/retention strategy for uploaded media. - Document restore
+procedures and backup testing. - Data export and deletion workflows
+where legally required. - Explain that Firebase retention, quotas,
+billing, and backups depend on the owner’s project configuration.
+
+Do not promise “forever storage.” Explain limits, costs, retention, and
+the need for backups.
+
+19. Performance and quality
+
+-   Use pagination and query limits.
+-   Optimize images and generate thumbnails through a suitable backend
+    pipeline.
+-   Lazy-load routes and media.
+-   Clean up real-time listeners.
+-   Avoid unnecessary reads/writes.
+-   Add error boundaries and centralized logging.
+-   Ensure mobile responsiveness and accessible keyboard navigation.
+-   Validate forms on both client and server.
+-   Add rate limiting/abuse prevention through trusted backend controls.
+-   Add tests for auth, permissions, feed, messaging, uploads, and
+    moderation.
+-   Never seed fake users or fake engagement in production.
+
+20. Legal, privacy, and community safety
+
+-   Add Terms of Service, Privacy Policy, Community Guidelines, and
+    Contact/Support pages.
+-   Provide report, block, mute, and appeal flows.
+-   Provide content moderation workflows and clear enforcement states.
+-   Add user controls for account privacy and data deletion.
+-   Do not expose precise location by default.
+-   Do not allow users to upload executable files.
+-   Provide age-appropriate safety defaults and comply with applicable
+    laws and platform requirements before public launch.
+-   Do not make claims of legal compliance without review by qualified
+    professionals.
+
+21. Build process — mandatory phases
+
+Do not attempt to create every complex feature in one giant untested
+step. Work in phases and keep the project runnable after each phase.
+
+Phase 1 — Foundation: - Inspect the existing project. - Set up app
+shell, routes, theme, navigation, responsive layouts. - Configure
+Firebase using environment variables/configuration placeholders. -
+Implement registration, login, verification, logout, profile setup. -
+Connect real Firestore user profiles. - Provide setup instructions and
+run/build checks.
+
+Phase 2 — Core social: - Feed, post creation, image upload, likes,
+comments, follows, profile pages. - Firestore rules and indexes. - Add
+tests.
+
+Phase 3 — Messaging and notifications: - Conversations, real-time
+messages, message requests, unread counts. - In-app notifications and
+optional push setup. - Add tests and permission checks.
+
+Phase 4 — Stories, reels, groups, pages, search: - Implement each module
+with real persistence and moderation. - Add pagination, rules, and
+tests.
+
+Phase 5 — Advanced modules: - Live streaming, calls, marketplace,
+creator analytics, verification. - Integrate actual providers only after
+configuration. - Clearly mark any unconfigured provider integration as
+not active.
+
+Phase 6 — Admin, hardening, deployment: - Admin dashboard, moderation,
+audit logs. - Security review, rules tests, performance checks. -
+Deployment guide, backup guide, environment variable guide, release
+checklist.
+
+22. Working rules for the AI developer
+
+1.  First inspect the current codebase and report the existing framework
+    and files.
+2.  Do not delete working code without explaining why.
+3.  Do not return only a plan. Implement the current phase in the
+    project.
+4.  Do not generate fake backend success or mock persistent data.
+5.  Do not put secrets in source code.
+6.  If Firebase credentials/configuration are missing, create a clear
+    setup screen and exact instructions; do not invent credentials.
+7.  After each phase, list files created/changed, setup steps, tests
+    run, and remaining blockers.
+8.  Fix TypeScript, lint, build, and runtime errors before moving on.
+9.  Keep code readable, modular, typed, and maintainable.
+10. Ask only for essential missing configuration. Use safe defaults for
+    nonessential design choices.
+11. Never claim deployment, authentication, uploads, calls, streaming,
+    or database persistence is working unless it has actually been
+    implemented and verified.
+12. Start with Phase 1 now. Finish it completely, then wait for the
+    developer to request Phase 2.
+
+23. Final deliverables
+
+At the end of each phase provide: - Working implementation. - Files
+changed. - Firebase setup instructions. - Required environment variables
+(names only, never secret values). - Firestore indexes and security
+rules. - Tests and their results. - Known limitations. - Exact next
+step.
+
+Begin by inspecting the project and implementing Phase 1 of CONNECTLY.
